@@ -913,12 +913,12 @@ document.querySelectorAll("[data-reset]").forEach(b=>b.addEventListener("click",
 const LIBERACAO = {
   1: "2026-11-18",
   2: "2026-11-19",
-  3: null
+  3: "2026-12-02T17:00:00-03:00"
 };
 function capLiberado(n){
   if(unlocked) return true;
   const d = LIBERACAO[n];
-  return !!d && Date.now() >= new Date(d + "T00:00:00-03:00").getTime();
+  return !!d && Date.now() >= new Date(d.includes("T") ? d : d + "T00:00:00-03:00").getTime();
 }
 function renderLiberacao(){
   for(let n=1;n<=3;n++){
