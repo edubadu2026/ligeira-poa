@@ -1260,7 +1260,7 @@ const NOTAS3 = [
 
 let group3 = null;
 try{ const g = localStorage.getItem(BASE3+"-grupo"); if(g) group3 = +g; }catch(e){}
-function c3Open(){ try{ return localStorage.getItem(BASE3+"-aberto")==="1"; }catch(e){ return false; } }
+function c3Open(){ return true; } /* senha dos envelopes removida em 02/12/2026 */
 function renderGroups3(){
   const box = document.getElementById("groups3");
   box.innerHTML = [1,2,3,4,5].map(n=>`<button type="button" class="gbtn" data-g3="${n}" aria-pressed="${group3===n}">Grupo ${n}</button>`).join("");
@@ -1304,7 +1304,7 @@ function renderProf3(){
   document.getElementById("prof3-notes").innerHTML = `<div class="answers"><div class="table-scroll"><table><thead><tr><th>Grupo</th><th>Valor e dilema</th><th>Gatilho do atalho</th><th>Fio da teia</th><th>Para a plenária</th></tr></thead><tbody>` +
     NOTAS3.map((n,i)=>`<tr><td>${i+1}</td><td><strong>${n.valor}</strong><br>${DILEMAS3[i].titulo}</td><td>${n.gatilho}</td><td>${n.teia}</td><td>${n.plenaria}</td></tr>`).join("") +
     `</tbody></table></div>
-    <p class="note" style="margin-top:1rem"><strong>Senha dos envelopes:</strong> <em>dezembro</em>. <strong>Fechamento:</strong> nos cinco casos, o certo não era obscuro. O que variava era o preço. O atalho do Tiago sempre tinha um argumento razoável, e quase sempre exigia esconder alguma coisa. A distância entre a campanha e essas cinco decisões é o tamanho da crise que pode vir.</p></div>`;
+    <p class="note" style="margin-top:1rem"><strong>Fechamento:</strong> nos cinco casos, o certo não era obscuro. O que variava era o preço. O atalho do Tiago sempre tinha um argumento razoável, e quase sempre exigia esconder alguma coisa. A distância entre a campanha e essas cinco decisões é o tamanho da crise que pode vir.</p></div>`;
 }
 (function(){
   const inp = document.getElementById("prof3-code"), er = document.getElementById("prof3-err");
